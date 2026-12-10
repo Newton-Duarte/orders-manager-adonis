@@ -34,6 +34,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/learning_controller').default['index']>>>
     }
   }
+  'learning.greet': {
+    methods: ["POST"]
+    pattern: '/learning'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/learning_controller').default['greet']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/learning_controller').default['greet']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/learning_controller').default['greet']>>>
+    }
+  }
   'new_account.create': {
     methods: ["GET","HEAD"]
     pattern: '/signup'
@@ -89,6 +102,19 @@ export interface Registry {
   'dashboard': {
     methods: ["GET","HEAD"]
     pattern: '/dashboard'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: unknown
+      errorResponse: unknown
+      rawResponse: ExtractRawResponse<unknown>
+    }
+  }
+  'about': {
+    methods: ["GET","HEAD"]
+    pattern: '/about'
     types: {
       body: {}
       paramsTuple: []

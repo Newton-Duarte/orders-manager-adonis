@@ -20,6 +20,12 @@ const routes = {
     tokens: [[0,"learning"]],
     types: placeholder as Registry['learning.index']['types'],
   },
+  'learning.greet': {
+    methods: ["POST"],
+    pattern: '/learning',
+    tokens: [[0,"learning"]],
+    types: placeholder as Registry['learning.greet']['types'],
+  },
   'new_account.create': {
     methods: ["GET","HEAD"],
     pattern: '/signup',
@@ -49,6 +55,12 @@ const routes = {
     pattern: '/dashboard',
     tokens: [[0,"dashboard"]],
     types: placeholder as Registry['dashboard']['types'],
+  },
+  'about': {
+    methods: ["GET","HEAD"],
+    pattern: '/about',
+    tokens: [[0,"about"]],
+    types: placeholder as Registry['about']['types'],
   },
   'session.destroy': {
     methods: ["POST"],

@@ -13,6 +13,7 @@ import router from '@adonisjs/core/services/router'
 
 router.on('/').renderInertia('home', {}).as('home')
 router.get('/learning', [controllers.Learning, 'index']).use(middleware.auth())
+router.post('/learning', [controllers.Learning, 'greet']).use(middleware.auth())
 
 router
   .group(() => {
@@ -27,6 +28,7 @@ router
 router
   .group(() => {
     router.on('/dashboard').renderInertia('dashboard', {}).as('dashboard')
+    router.on('/about').renderInertia('about', {}).as('about')
     router.post('logout', [controllers.Session, 'destroy'])
   })
   .use(middleware.auth())

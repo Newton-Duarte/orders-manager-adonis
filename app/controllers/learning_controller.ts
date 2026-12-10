@@ -12,7 +12,18 @@ export default class LearningController {
     // return response.json({ message: 'Hello, AdonisJS! (from controller)', qs: allQs })
 
     const message = this.service.greet(name)
+    const serverTime = inertia.optional(() => new Date().toLocaleTimeString())
+    const randomNumber = inertia.optional(() => Math.floor(Math.random() * 1000))
 
-    return inertia.render('learning', { message })
+    return inertia.render('learning', {
+      message,
+      serverTime,
+      randomNumber,
+    })
+  }
+
+  async greet({ request, response }: HttpContext) {
+    const name = request.input('name')
+    response.redirect().withQs({ name }).toRoute('learning.index')
   }
 }
