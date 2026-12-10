@@ -27,4 +27,8 @@ export default await Env.create(new URL('../', import.meta.url), {
 
   // Database
   DB_DATABASE: Env.schema.string(),
+  DB_HOST: Env.schema.string(),
+  DB_PORT: Env.schema.number(),
+  DB_USER: Env.schema.string(),
+  DB_PASSWORD: Env.schema.string(),
 })

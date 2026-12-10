@@ -6,68 +6,68 @@ const dbConfig = defineConfig({
   /**
    * Default connection used for all queries.
    */
-  connection: 'sqlite',
+  connection: 'pg',
 
   connections: {
     /**
      * SQLite connection (default).
      */
-    sqlite: {
-      client: 'better-sqlite3',
+    // sqlite: {
+    //   client: 'better-sqlite3',
 
-      connection: {
-        /**
-         * Database file location.
-         */
-        filename: app.tmpPath(env.get('DB_DATABASE')),
-      },
+    //   connection: {
+    //     /**
+    //      * Database file location.
+    //      */
+    //     filename: app.tmpPath(env.get('DB_DATABASE')),
+    //   },
 
-      /**
-       * Required by Knex for SQLite defaults.
-       */
-      useNullAsDefault: true,
+    //   /**
+    //    * Required by Knex for SQLite defaults.
+    //    */
+    //   useNullAsDefault: true,
 
-      migrations: {
-        /**
-         * Sort migration files naturally by filename.
-         */
-        naturalSort: true,
+    //   migrations: {
+    //     /**
+    //      * Sort migration files naturally by filename.
+    //      */
+    //     naturalSort: true,
 
-        /**
-         * Paths containing migration files.
-         */
-        paths: ['database/migrations'],
-      },
+    //     /**
+    //      * Paths containing migration files.
+    //      */
+    //     paths: ['database/migrations'],
+    //   },
 
-      schemaGeneration: {
-        enabled: true,
-        rulesPaths: ['./database/schema_rules.js'],
-      },
-    },
+    //   schemaGeneration: {
+    //     enabled: true,
+    //     rulesPaths: ['./database/schema_rules.js'],
+    //   },
+    // },
 
     /**
      * PostgreSQL connection.
      * Install package to switch: npm install pg
      */
-    // pg: {
-    //   client: 'pg',
-    //   connection: {
-    //     host: env.get('DB_HOST'),
-    //     port: env.get('DB_PORT'),
-    //     user: env.get('DB_USER'),
-    //     password: env.get('DB_PASSWORD'),
-    //     database: env.get('DB_DATABASE'),
-    //   },
-    //   migrations: {
-    //     naturalSort: true,
-    //     paths: ['database/migrations'],
-    //   },
-    //   schemaGeneration: {
-    //     enabled: true,
-    //     rulesPaths: ['./database/schema_rules.js'],
-    //   },
-    //   debug: app.inDev,
-    // },
+    pg: {
+      client: 'pg',
+      connection: {
+        host: env.get('DB_HOST'),
+        port: env.get('DB_PORT'),
+        user: env.get('DB_USER'),
+        password: env.get('DB_PASSWORD'),
+        database: env.get('DB_DATABASE'),
+      },
+      migrations: {
+        naturalSort: true,
+        paths: ['database/migrations'],
+      },
+      schemaGeneration: {
+        enabled: true,
+        rulesPaths: ['./database/schema_rules.js'],
+      },
+      debug: app.inDev,
+    },
 
     /**
      * MySQL / MariaDB connection.
